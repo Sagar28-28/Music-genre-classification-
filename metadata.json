@@ -1,0 +1,6 @@
+{
+  "name": "SONIC AI",
+  "description": "AI-powered music genre classification and audio intelligence platform built on GTZAN and a 4-block 2D CNN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
