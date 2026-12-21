@@ -124,6 +124,10 @@ If the model artifact is hosted externally (for example, S3, GCS, or Hugging Fac
 
 ## Deployment Notes
 
+- **Streamlit Community Cloud**:
+  1. Push `streamlit_app.py`, `requirements.txt`, and `packages.txt` to your GitHub repository.
+  2. In Streamlit Cloud, open **App Settings** and set **Main file path** to `streamlit_app.py` (do **not** use `backend/app/main.py`, which is the FastAPI REST server).
+  3. Reboot/redeploy the app. Place your trained `models/music_genre_cnn.keras` and optional `outputs/metrics/evaluation.json` in the repo (or download them at runtime) to enable live predictions and evaluation charts.
 - **Frontend (Vercel / Netlify)**: Build with `npm run build` (`dist/`). Configure API rewrites using `vercel.json`.
 - **Backend (Render)**: Blueprint provided in `render.yaml` for Python FastAPI hosting.
 - **Database (PostgreSQL)**: Swap `AnalysisHistoryRepository` in `backend/app/database/repository.py` with SQLAlchemy/PostgreSQL using a `DATABASE_URL` secret.
