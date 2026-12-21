@@ -368,13 +368,17 @@ app.post('/api/predict', (req, res) => {
     );
 
     if (!FASTAPI_URL || !isReadyModelService) {
+      const localModel = findLocalModelFile();
+      const detail = !localModel
+        ? 'No trained model file was found at models/music_genre_cnn.keras, and no live FastAPI CNN service is connected. Add your trained model artifact and start the Python FastAPI backend to enable real genre predictions.'
+        : !FASTAPI_URL
+          ? 'Found a model file in models/, but FASTAPI_URL is not configured. Start the Python FastAPI backend and set FASTAPI_URL to connect.'
+          : 'The configured FastAPI inference service is unreachable or does not have models/music_genre_cnn.keras loaded.';
       res.status(503).json({
         success: false,
         connected: false,
         error: 'Machine learning model not connected. Please configure the model backend.',
-        detail: !FASTAPI_URL
-          ? 'This runtime does not load a TensorFlow/Keras CNN directly. Configure FASTAPI_URL pointing to the running FastAPI backend with models/music_genre_cnn.keras loaded.'
-          : 'A FASTAPI_URL is configured, but the Python FastAPI inference service is either unreachable or does not have models/music_genre_cnn.keras loaded.',
+        detail,
       });
       return;
     }

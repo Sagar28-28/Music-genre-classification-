@@ -490,6 +490,11 @@ export function MusicAnalyzerPage({ genres, health }: MusicAnalyzerPageProps) {
                   {analysisError.detail ||
                     'SONIC AI never fabricates predictions or substitutes another classifier for the trained CNN. Place your trained model artifact at models/music_genre_cnn.keras, start the FastAPI service, and set FASTAPI_URL.'}
                 </p>
+                <div className="rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] p-4 text-xs font-mono text-[var(--text-secondary)] space-y-1.5 overflow-x-auto">
+                  <div className="text-[var(--text-muted)]">1. Place trained model at <span className="text-[var(--text-primary)]">models/music_genre_cnn.keras</span></div>
+                  <div className="text-[var(--text-muted)]">2. Start FastAPI: <span className="text-[var(--text-primary)]">uvicorn backend.app.main:app --port 8000</span></div>
+                  <div className="text-[var(--text-muted)]">3. Connect UI: <span className="text-[var(--text-primary)]">FASTAPI_URL=http://127.0.0.1:8000 npm run dev</span> (or run <span className="text-[var(--text-primary)]">start_project.bat</span>)</div>
+                </div>
                 <div className="flex flex-wrap items-center gap-4 pt-1 text-xs">
                   <Link to="/model" className="text-[var(--accent-secondary)] font-medium hover:underline">
                     View Model Setup & Architecture
